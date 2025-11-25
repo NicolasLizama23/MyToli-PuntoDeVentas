@@ -1,0 +1,73 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<InicioVentana>:
+    orientation: 'vertical'
+    canvas.before:
+        Color:
+            rgba: hex('#159F9A')
+        Rectangle:
+            size: self.size
+            pos: self.pos
+    BoxLayout:
+        size_hint_y: .05
+    BoxLayout:
+        canvas.before:
+            Color:
+                rgba: hex('#F2F2F2')
+            Rectangle:
+                size: self.size
+                pos: self.pos  
+        size_hint_y: .9
+        Label:
+            size_hint_x: .3
+        BoxLayout:
+            size_hint_x: .4
+            orientation: 'vertical'
+            Label:
+                size_hint_y: .1
+                id: bienvenida_label
+                text: '¡Bienvenido/a al Sistema de Boletas MyToli!'
+                color: (0,0,0,1)
+                font_size: '28sp'
+            # Agregar la imagen debajo del texto "Bienvenido/a"
+            Image:
+                source: 'img/logo_mytoli.png'  # Ruta a la imagen
+                size_hint: None, None
+                size: 300, 270  # Tamaño de la imagen
+                pos_hint: {'center_x': 0.5}  # Centrar la imagen horizontalmente
+            Label:
+                id: inicio_notificacion
+                size_hint_y: .1
+                color: (1, .2, .2, 1)
+            TextInput:
+                id: username
+                size_hint_y: .12
+                hint_text: 'Nombre de Usuario'
+                font_size: '25sp'
+                multiline: False
+                write_tab: False
+                on_text_validate: root.verificarUsuario(self.text, password.text)
+            TextInput:
+                id: password
+                size_hint_y: .12
+                font_size: '25sp'
+                hint_text: 'Contraseña'
+                multiline: False
+                write_tab: False
+                password: True
+                on_text_validate: root.verificarUsuario(username.text, self.text)
+            Button:
+                size_hint_y: .1
+                background_normal: ''
+                background_color: hex('#393939')
+                text: 'Ingresar'
+                font_size: '25sp'
+                on_release: root.verificarUsuario(username.text, password.text)
+            Label:
+                size_hint_y: .26
+        Label:
+            size_hint_x: .3
+    BoxLayout:
+        size_hint_y: .05
+                
+            
